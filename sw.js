@@ -1,5 +1,5 @@
 /* Garde l'app en mémoire pour qu'elle marche sans Internet. */
-var CACHE = 'les3pots-v1';
+var CACHE = 'les3pots-v2';
 var FILES = ['./', 'index.html', 'app.js', 'engine.js', 'i18n.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

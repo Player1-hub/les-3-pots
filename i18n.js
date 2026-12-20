@@ -16,9 +16,9 @@ window.I18N = {
     arrived: 'Ton argent de poche est arrivé !', toSplit: '{x} à répartir', splitNow: 'Répartir',
     splitTitle: 'Répartis ton argent', left: 'Reste : {x}', minRule: 'Au moins {x} dans chaque pot.', allPlaced: 'Tout est placé !',
     move: 'Déplacer', moveTitle: 'Déplacer de l’argent', from: 'De', to: 'Vers', maxMove: 'Tu peux déplacer jusqu’à {x}.',
-    floorRule: 'Chaque pot doit garder au moins {x} % de ton argent. Demande à papa ou maman.',
+    floorRule: 'Épargner et Donner doivent garder au moins {x} % de ton argent. Demande à papa ou maman.',
     wantSpend: 'Je veux dépenser', wantGive: 'Je veux donner', requestTitle: 'Ta demande', requestSent: 'Demande envoyée ! Un parent va la regarder.',
-    reasons: { toy: 'Jouet', candy: 'Bonbons', book: 'Livre', gift: 'Cadeau', outing: 'Sortie', charity: 'Association', other: 'Autre' },
+    reasons: { toy: 'Jouet', watch: 'Montre ou bijou', book: 'Livre', gift: 'Cadeau', outing: 'Sortie', charity: 'Association', other: 'Autre' },
     tabPots: 'Mes pots', tabChart: 'Ma courbe', tabBadges: 'Mes badges', tabHistory: 'Historique', tabTasks: 'Mes tâches',
     chartTitle: 'Mon épargne', chartGold: 'Mon argent', chartBlue: 'Ce qui a poussé tout seul',
     chartEmpty: 'Ta courbe apparaîtra après le premier samedi.',
@@ -56,6 +56,13 @@ window.I18N = {
     sInstall: 'Pour installer : Partager › « Sur l’écran d’accueil ».',
     days: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'],
     storageWarn: 'Attention : cet appareil n’enregistre pas les données. Ouvrez l’app depuis l’écran d’accueil.',
+    forWho: 'Pour qui ?', forWhoOther: 'Prénom ou nom', forWhoNeeded: 'Choisis pour qui est le cadeau.', forLabel: 'pour {x}',
+    people: { me: 'Moi', dad: 'Papa', mum: 'Maman', grandpa: 'Papi', grandma: 'Mamie', friend: 'Un ami', charity: 'Une association', other: 'Autre' },
+    info: {
+      save: { title: 'Épargner : l’argent qui grossit tout seul', lines: ['C’est l’argent que tu gardes pour plus tard.', 'Chaque mois, il grandit tout seul de {rate} % : ce sont les pièces bleues. Plus tu le laisses longtemps, plus il pousse !', 'Exemple : si tu laisses {a} dans ce pot pendant 1 an, sans y toucher, il devient environ {b}.'] },
+      spend: { title: 'Dépenser : pour ce qui te fait envie', lines: ['Tu as vu un jouet, une montre ou un livre qui te plaît ?', 'Mets de l’argent dans ce pot chaque semaine, jusqu’à avoir assez pour l’acheter.', 'Attention : cet argent ne grossit pas tout seul.'] },
+      give: { title: 'Donner : pour faire plaisir aux autres', lines: ['Pour offrir un cadeau à un ami quand tu vas à son anniversaire (environ 30 €).', 'Pour faire un cadeau à Papi, Mamie, Papa ou Maman.', 'Ou pour aider des animaux, des enfants ou des personnes dans le besoin : une association, un refuge…'] }
+    },
     today: 'Aujourd’hui', yesterday: 'Hier'
   },
 
@@ -75,9 +82,9 @@ window.I18N = {
     arrived: 'Your pocket money is here!', toSplit: '{x} to share out', splitNow: 'Share out',
     splitTitle: 'Share out your money', left: 'Left: {x}', minRule: 'At least {x} in each jar.', allPlaced: 'All placed!',
     move: 'Move', moveTitle: 'Move money', from: 'From', to: 'To', maxMove: 'You can move up to {x}.',
-    floorRule: 'Each jar must keep at least {x}% of your money. Ask Mum or Dad.',
+    floorRule: 'Save and Give must keep at least {x}% of your money. Ask Mum or Dad.',
     wantSpend: 'I want to spend', wantGive: 'I want to give', requestTitle: 'Your request', requestSent: 'Request sent! A parent will look at it.',
-    reasons: { toy: 'Toy', candy: 'Sweets', book: 'Book', gift: 'Present', outing: 'Day out', charity: 'Charity', other: 'Other' },
+    reasons: { toy: 'Toy', watch: 'Watch or jewellery', book: 'Book', gift: 'Present', outing: 'Day out', charity: 'Charity', other: 'Other' },
     tabPots: 'My jars', tabChart: 'My graph', tabBadges: 'My badges', tabHistory: 'History', tabTasks: 'My jobs',
     chartTitle: 'My savings', chartGold: 'My money', chartBlue: 'What grew by itself',
     chartEmpty: 'Your graph will appear after the first Saturday.',
@@ -114,6 +121,13 @@ window.I18N = {
     sInstall: 'To install: Share › “Add to Home Screen”.',
     days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
     storageWarn: 'Warning: this device is not saving data. Open the app from the Home Screen.',
+    forWho: 'Who is it for?', forWhoOther: 'Name', forWhoNeeded: 'Choose who the present is for.', forLabel: 'for {x}',
+    people: { me: 'Me', dad: 'Dad', mum: 'Mum', grandpa: 'Grandpa', grandma: 'Grandma', friend: 'A friend', charity: 'A charity', other: 'Other' },
+    info: {
+      save: { title: 'Save: money that grows by itself', lines: ['This is the money you keep for later.', 'Every month it grows by itself by {rate}%: those are the blue coins. The longer you leave it, the more it grows!', 'Example: if you leave {a} in this jar for 1 year without touching it, it becomes about {b}.'] },
+      spend: { title: 'Spend: for things you want', lines: ['Have you seen a toy, a watch or a book you like?', 'Put money in this jar every week until you have enough to buy it.', 'Careful: this money does not grow by itself.'] },
+      give: { title: 'Give: to make others happy', lines: ['To buy a present for a friend when you go to their birthday party (about €30).', 'To buy a present for Grandpa, Grandma, Dad or Mum.', 'Or to help animals, children or people in need: a charity, an animal shelter…'] }
+    },
     today: 'Today', yesterday: 'Yesterday'
   },
 
@@ -133,9 +147,9 @@ window.I18N = {
     arrived: 'Atkeliavo tavo kišenpinigiai!', toSplit: 'Paskirstyti: {x}', splitNow: 'Paskirstyti',
     splitTitle: 'Paskirstyk savo pinigus', left: 'Liko: {x}', minRule: 'Į kiekvieną stiklainį bent {x}.', allPlaced: 'Viskas paskirstyta!',
     move: 'Perkelti', moveTitle: 'Perkelti pinigus', from: 'Iš', to: 'Į', maxMove: 'Gali perkelti iki {x}.',
-    floorRule: 'Kiekviename stiklainyje turi likti bent {x} % tavo pinigų. Paklausk mamos ar tėčio.',
+    floorRule: 'Stiklainiuose „Taupyti“ ir „Dovanoti“ turi likti bent {x} % tavo pinigų. Paklausk mamos ar tėčio.',
     wantSpend: 'Noriu išleisti', wantGive: 'Noriu padovanoti', requestTitle: 'Tavo prašymas', requestSent: 'Prašymas išsiųstas! Mama ar tėtis jį peržiūrės.',
-    reasons: { toy: 'Žaislas', candy: 'Saldainiai', book: 'Knyga', gift: 'Dovana', outing: 'Išvyka', charity: 'Labdara', other: 'Kita' },
+    reasons: { toy: 'Žaislas', watch: 'Laikrodis ar papuošalas', book: 'Knyga', gift: 'Dovana', outing: 'Išvyka', charity: 'Labdara', other: 'Kita' },
     tabPots: 'Mano stiklainiai', tabChart: 'Mano kreivė', tabBadges: 'Mano ženkleliai', tabHistory: 'Istorija', tabTasks: 'Mano darbai',
     chartTitle: 'Mano santaupos', chartGold: 'Mano pinigai', chartBlue: 'Kas užaugo savaime',
     chartEmpty: 'Tavo kreivė atsiras po pirmojo šeštadienio.',
@@ -172,6 +186,13 @@ window.I18N = {
     sInstall: 'Kaip įdiegti: Bendrinti › „Įtraukti į pradžios ekraną“.',
     days: ['sekmadienis', 'pirmadienis', 'antradienis', 'trečiadienis', 'ketvirtadienis', 'penktadienis', 'šeštadienis'],
     storageWarn: 'Dėmesio: šis įrenginys neišsaugo duomenų. Atidarykite programėlę iš pradžios ekrano.',
+    forWho: 'Kam?', forWhoOther: 'Vardas', forWhoNeeded: 'Pasirink, kam skirta dovana.', forLabel: 'kam: {x}',
+    people: { me: 'Man', dad: 'Tėčiui', mum: 'Mamai', grandpa: 'Seneliui', grandma: 'Močiutei', friend: 'Draugui', charity: 'Labdarai', other: 'Kitam' },
+    info: {
+      save: { title: 'Taupyti: pinigai, kurie auga patys', lines: ['Tai pinigai, kuriuos pasilieki vėlesniam laikui.', 'Kiekvieną mėnesį jie patys paauga {rate} %: tai mėlynos monetos. Kuo ilgiau jų neliesi, tuo labiau jie užaugs!', 'Pavyzdys: jei paliksi {a} šiame stiklainyje 1 metams jų neliesdamas, jie virs maždaug {b}.'] },
+      spend: { title: 'Leisti: tam, ko labai nori', lines: ['Pamatei žaislą, laikrodį ar knygą, kuri tau patinka?', 'Kas savaitę dėk pinigų į šį stiklainį, kol sutaupysi pakankamai jai nusipirkti.', 'Dėmesio: šie pinigai patys neauga.'] },
+      give: { title: 'Dovanoti: kad nudžiugintum kitus', lines: ['Dovanai draugui, kai eini į jo gimtadienį (apie 30 €).', 'Dovanai seneliui, močiutei, tėčiui ar mamai.', 'Arba padėti gyvūnams, vaikams ar žmonėms, kuriems reikia pagalbos: labdaros organizacijai, gyvūnų prieglaudai…'] }
+    },
     today: 'Šiandien', yesterday: 'Vakar'
   }
 };

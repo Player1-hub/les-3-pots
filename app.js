@@ -4,9 +4,11 @@
   var P = window.Pots, KEY = 'les3pots.v1';
   var AVATARS = ['🦊', '🐻', '🐼', '🦁', '🐰', '🐸', '🦄', '🐯', '🐨', '🐵', '🐧', '🐶'];
   var COLORS = { save: 'var(--save)', spend: 'var(--spend)', give: 'var(--give)', unalloc: 'var(--un)' };
-  var REASONS_SPEND = ['toy', 'candy', 'book', 'outing', 'other'];
+  var REASONS_SPEND = ['toy', 'watch', 'book', 'outing', 'other'];
+  var PEOPLE_SPEND = ['me', 'other'];
+  var PEOPLE_GIVE = ['friend', 'grandpa', 'grandma', 'dad', 'mum', 'charity', 'other'];
   var REASONS_GIVE = ['gift', 'charity', 'other'];
-  var REASON_ICON = { toy: '🧸', candy: '🍬', book: '📚', gift: '🎁', outing: '🎡', charity: '🤝', other: '✨' };
+  var REASON_ICON = { toy: '🧸', candy: '🍬', watch: '⌚', book: '📚', gift: '🎁', outing: '🎡', charity: '🤝', other: '✨' };
   var H_ICON = { allowance: '💶', skipped: '⏸️', interest: '💧', split: '🫙', move: '↔️', request: '🙋', gave: '💝', bought: '🛍️', refused: '✋', credit: '➕', debit: '➖', reset: '🛠️', chores: '🧹', task: '✅', badge: '🏅' };
 
   // ---------- Stockage ----------
@@ -170,13 +172,13 @@
   function vKidForm(k, first) {
     var av = (k && k.avatar) || ui.setup.avatar || AVATARS[S.kids.length % AVATARS.length];
     ui.setup.avatar = av;
-    var picks = AVATARS.map(function (a) { return '<button data-act="avatar" data-v="' + a + '" class="' + (a === av ? 'on' : '') + '" style="font-size:34px">' + a + '</button>'; }).join('');
+    var picks = AVATARS.map(function (a) { return '<button data-act="avatar" data-v="' + a + '" class="' + (a === av ? 'on' : '') + '">' + a + '</button>'; }).join('');
     return (first ? '<h1>' + esc(t('welcome')) + '</h1>' : '') +
       '<div class="card" style="max-width:560px;margin:12px auto"><h2>' + esc(k ? t('pEditKid') : t('addKid')) + '</h2>' +
       '<label class="field"><span>' + esc(t('kidName')) + '</span><input id="kname" maxlength="20" value="' + esc(k ? k.name : '') + '"></label>' +
       '<label class="field"><span>' + esc(t('kidBirth')) + '</span><input id="kbirth" type="date" value="' + esc(k ? k.birth : '') + '"></label>' +
       '<label class="field"><span>' + esc(k ? t('pKidCodeNew') : t('kidCode')) + '</span><input id="kpin" inputmode="numeric" pattern="[0-9]*" maxlength="4" type="password" autocomplete="off"></label>' +
-      '<div class="field"><span>' + esc(t('kidAvatar')) + '</span><div class="pick" style="grid-template-columns:repeat(6,1fr)">' + picks + '</div></div>' +
+      '<div class="field"><span>' + esc(t('kidAvatar')) + '</span><div class="pick avatars">' + picks + '</div></div>' +
       '<div class="err" id="kerr"></div>' +
       '<div class="row">' + (first ? '' : '<button class="ghost" data-act="closekidform">' + esc(t('cancel')) + '</button>') +
       '<button class="pri grow big" data-act="savekid" data-v="' + (k ? k.id : '') + '">' + esc(t('ok')) + '</button></div></div>';
@@ -236,7 +238,7 @@
   function vJars(k) {
     return '<div class="jars">' + P.POTS.map(function (p) {
       var sub = p === 'save' ? '<span class="tag">' + esc(t('perMonth', { x: S.settings.rate })) + '</span>' + (k.pots.save.blue ? '<br>💧 ' + money(k.pots.save.blue) + ' ' + esc(t('grewAlone')) : '') : '';
-      return '<div class="jar">' + jarSVG(k, p) + '<div class="name" style="color:' + COLORS[p] + '">' + esc(potName(p)) + '</div><div class="amt">' + money(P.potValue(k, p)) + '</div><div class="sub">' + sub + '</div></div>';
+      return '<div class="jar" data-act="info" data-v="' + p + '"><button class="info" data-act="info" data-v="' + p + '" aria-label="i">i</button>' + jarSVG(k, p) + '<div class="name" style="color:' + COLORS[p] + '">' + esc(potName(p)) + '</div><div class="amt">' + money(P.potValue(k, p)) + '</div><div class="sub">' + sub + '</div></div>';
     }).join('') + '</div>';
   }
 
@@ -265,7 +267,7 @@
         '<button class="big c-give" data-act="want" data-v="give">💝 ' + esc(t('wantGive')) + '</button>' +
         '<button class="big ghost" data-act="move">↔️ ' + esc(t('move')) + '</button></div>';
       var pend = k.requests.filter(function (r) { return r.status === 'pending'; });
-      if (pend.length) h += '<div class="card">' + pend.map(function (r) { return '<div class="row"><span style="font-size:26px">' + REASON_ICON[r.reason] + '</span><b class="grow">' + esc(t('reasons.' + r.reason)) + ' · ' + money(r.amount) + '</b><span class="soft">⏳ ' + esc(t('taskPending')) + '</span></div>'; }).join('') + '</div>';
+      if (pend.length) h += '<div class="card">' + pend.map(function (r) { return '<div class="row"><span style="font-size:26px">' + REASON_ICON[r.reason] + '</span><b class="grow">' + esc(t('reasons.' + r.reason)) + (r.forWho ? ' · ' + esc(t('forLabel', { x: r.forWho })) : '') + ' · ' + money(r.amount) + '</b><span class="soft">⏳ ' + esc(t('taskPending')) + '</span></div>'; }).join('') + '</div>';
     } else if (ui.tab === 'tasks') h += vKidTasks(k);
     else if (ui.tab === 'chart') h += vChart(k);
     else if (ui.tab === 'badges') h += vBadges(k);
@@ -327,6 +329,7 @@
       vars.note = r + (e.note ? ' · ' + e.note : '') + ' (' + potName(e.pot) + ')';
     }
     var s = t('h.' + e.type, vars);
+    if (e.forWho) s += ' · ' + t('forLabel', { x: e.forWho });
     if (e.type === 'split' && e.split) s += ' : ' + P.POTS.map(function (p) { return potName(p) + ' ' + money(e.split[p]); }).join(' · ');
     if (e.type === 'reset' && e.after) s += ' : ' + ['unalloc', 'save', 'spend', 'give'].map(function (p) { return potName(p) + ' ' + money(e.after[p]); }).join(' · ');
     return s;
@@ -354,6 +357,7 @@
   }
 
   // ---------- Fenêtres enfant ----------
+  function keepOther() { var el = document.getElementById('wother'); if (el && ui.modal) ui.modal.other = el.value; }
   function openModal(html) { $sheet.innerHTML = html; $modal.classList.add('open'); }
   function closeModal() { $modal.classList.remove('open'); $sheet.innerHTML = ''; ui.modal = null; }
 
@@ -412,10 +416,21 @@
       '<div class="row"><button class="ghost" data-act="close">' + esc(t('cancel')) + '</button><button class="pri big grow" data-act="domove" ' + (m.amount > 0 ? '' : 'disabled') + '>' + esc(t('ok')) + '</button></div>');
   }
 
+  // Explication d'un pot
+  function openInfo(pot) {
+    var rate = S.settings.rate, a = 1000;
+    var b = Math.round(a * Math.pow(1 + rate / 100, 12));
+    var inf = L().info[pot];
+    var icon = { save: '🌱', spend: '🛍️', give: '💝' }[pot];
+    openModal('<h2 style="color:' + COLORS[pot] + '">' + icon + ' ' + esc(inf.title) + '</h2>' +
+      inf.lines.map(function (l) { return '<p style="font-size:19px;margin:12px 0">' + esc(String(l).replace('{rate}', rate).replace('{a}', money(a)).replace('{b}', money(b))) + '</p>'; }).join('') +
+      '<p><button class="pri big" style="width:100%" data-act="close">' + esc(t('close')) + '</button></p>');
+  }
+
   // Je veux dépenser / donner
   function openWant(pot) {
     var k = kidById(ui.kid);
-    ui.modal = { type: 'want', pot: pot, amount: Math.min(100, P.potValue(k, pot)), reason: pot === 'give' ? 'gift' : 'toy' };
+    ui.modal = { type: 'want', pot: pot, amount: Math.min(100, P.potValue(k, pot)), reason: pot === 'give' ? 'gift' : 'toy', person: pot === 'give' ? null : 'me', other: '' };
     renderWant();
   }
   function renderWant() {
@@ -424,7 +439,10 @@
     openModal('<h2>' + (m.pot === 'give' ? '💝 ' + esc(t('wantGive')) : '🛍️ ' + esc(t('wantSpend'))) + '</h2>' +
       '<p class="soft">' + esc(potName(m.pot)) + ' : ' + money(P.potValue(k, m.pot)) + '</p>' +
       '<div class="pick">' + reasons.map(function (r) { return '<button data-act="reason" data-v="' + r + '" class="' + (m.reason === r ? 'on' : '') + '"><span style="font-size:34px">' + REASON_ICON[r] + '</span><br>' + esc(t('reasons.' + r)) + '</button>'; }).join('') + '</div>' +
+      '<h3>' + esc(t('forWho')) + '</h3><div class="pick">' + (m.pot === 'give' ? PEOPLE_GIVE : PEOPLE_SPEND).map(function (w) { return '<button data-act="person" data-v="' + w + '" class="' + (m.person === w ? 'on' : '') + '">' + esc(t('people.' + w)) + '</button>'; }).join('') + '</div>' +
+      (m.person === 'other' || m.person === 'friend' || m.person === 'charity' ? '<label class="field"><span>' + esc(t('forWhoOther')) + '</span><input id="wother" maxlength="30" value="' + esc(m.other) + '"></label>' : '') +
       stepperRow('want', t('pAmount'), COLORS[m.pot], m.amount) +
+      '<div class="err" id="werr"></div>' +
       '<div class="row"><button class="ghost" data-act="close">' + esc(t('cancel')) + '</button><button class="pri big grow" data-act="dowant" ' + (m.amount > 0 ? '' : 'disabled') + '>' + esc(t('ok')) + '</button></div>');
   }
 
@@ -478,7 +496,7 @@
     S.kids.forEach(function (k) {
       k.requests.filter(function (r) { return r.status === 'pending'; }).forEach(function (r) {
         any = true;
-        h += '<div class="card req"><span style="font-size:32px">' + REASON_ICON[r.reason] + '</span><div class="grow"><b>' + k.avatar + ' ' + esc(k.name) + ' : ' + esc(t('reasons.' + r.reason)) + ' · ' + money(r.amount) + '</b><br><small class="soft">' + esc(potName(r.pot)) + ' (' + money(P.potValue(k, r.pot)) + ') · ' + esc(dateLabel(r.t)) + '</small></div>' +
+        h += '<div class="card req"><span style="font-size:32px">' + REASON_ICON[r.reason] + '</span><div class="grow"><b>' + k.avatar + ' ' + esc(k.name) + ' : ' + esc(t('reasons.' + r.reason)) + (r.forWho ? ' · ' + esc(t('forLabel', { x: r.forWho })) : '') + ' · ' + money(r.amount) + '</b><br><small class="soft">' + esc(potName(r.pot)) + ' (' + money(P.potValue(k, r.pot)) + ') · ' + esc(dateLabel(r.t)) + '</small></div>' +
           '<button class="danger" data-act="decide" data-v="' + k.id + ':' + r.id + ':0">' + esc(t('refuse')) + '</button><button class="c-save" data-act="decide" data-v="' + k.id + ':' + r.id + ':1">' + esc(t('approve')) + '</button></div>';
       });
       k.taskDone.filter(function (d) { return d.status === 'pending'; }).forEach(function (d) {
@@ -613,7 +631,7 @@
         var parts = v.split(':'), dir = +parts[1];
         if (ui.modal.type === 'split') stepSplit(parts[0], dir);
         else if (ui.modal.type === 'move') { var mx = P.maxMove(S, k, ui.modal.from, ui.modal.to); ui.modal.amount = Math.max(0, Math.min(mx, dir > 0 ? ui.modal.amount + 100 : ui.modal.amount - (ui.modal.amount % 100 || 100))); if (dir > 0 && ui.modal.amount + 100 > mx && ui.modal.amount < mx) ui.modal.amount = mx; renderMove(); }
-        else if (ui.modal.type === 'want') { var mw = P.potValue(k, ui.modal.pot); ui.modal.amount = Math.max(0, Math.min(mw, dir > 0 ? ui.modal.amount + 100 : ui.modal.amount - (ui.modal.amount % 100 || 100))); renderWant(); }
+        else if (ui.modal.type === 'want') { keepOther(); var mw = P.potValue(k, ui.modal.pot); ui.modal.amount = Math.max(0, Math.min(mw, dir > 0 ? ui.modal.amount + 100 : ui.modal.amount - (ui.modal.amount % 100 || 100))); renderWant(); }
         break;
       case 'dosplit':
         before = snapshotBadges(k);
@@ -627,10 +645,18 @@
         if (me === 'floor') toast(t('floorRule', { x: S.settings.minPct })); else if (!me) { store(); closeModal(); render(); }
         break;
       case 'want': openWant(v); break;
-      case 'reason': ui.modal.reason = v; renderWant(); break;
+      case 'reason': keepOther(); ui.modal.reason = v; renderWant(); break;
+      case 'person': keepOther(); ui.modal.person = v; renderWant(); break;
       case 'dowant':
-        if (!P.request(S, k, ui.modal.pot, ui.modal.amount, ui.modal.reason, t0)) { store(); closeModal(); render(); toast(t('requestSent')); }
+        keepOther();
+        var m = ui.modal, who = '';
+        if (!m.person) { document.getElementById('werr').textContent = t('forWhoNeeded'); break; }
+        if (m.person === 'other') { who = m.other.trim(); if (!who) { document.getElementById('werr').textContent = t('forWhoNeeded'); break; } }
+        else if (m.person === 'me') who = '';
+        else who = t('people.' + m.person) + (m.other.trim() && (m.person === 'friend' || m.person === 'charity') ? ' : ' + m.other.trim() : '');
+        if (!P.request(S, k, m.pot, m.amount, m.reason, who, t0)) { store(); closeModal(); render(); toast(t('requestSent')); }
         break;
+      case 'info': openInfo(v); break;
       case 'taskdone':
         if (!P.taskDone(S, k, v, t0)) { store(); render(); toast(t('requestSent')); }
         break;

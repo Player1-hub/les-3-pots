@@ -175,20 +175,25 @@
   }
 
   // --- Déplacement par l'enfant (chaque pot garde au moins minPct % du total) ---
+  // Épargner et Donner gardent au moins minPct % ; Dépenser peut descendre à 0.
+  var KEEP = ['save', 'give'];
+  function floorOf(state, k) {
+    var total = saveTotal(k) + k.pots.spend + k.pots.give;
+    return Math.ceil(total * state.settings.minPct / 100);
+  }
   function checkMove(state, k, from, to, cents) {
     if (cents <= 0 || from === to) return 'amount';
     if (cents > potValue(k, from)) return 'amount';
-    var total = saveTotal(k) + k.pots.spend + k.pots.give;
-    var floor = Math.ceil(total * state.settings.minPct / 100);
+    var floor = floorOf(state, k);
     var after = { save: saveTotal(k), spend: k.pots.spend, give: k.pots.give };
     after[from] -= cents; after[to] += cents;
-    for (var i = 0; i < 3; i++) if (after[POTS[i]] < floor) return 'floor';
+    if (KEEP.indexOf(from) >= 0 && after[from] < floor) return 'floor';
     return null;
   }
   function maxMove(state, k, from, to) {
-    var total = saveTotal(k) + k.pots.spend + k.pots.give;
-    var floor = Math.ceil(total * state.settings.minPct / 100);
-    return Math.max(0, potValue(k, from) - floor);
+    var v = potValue(k, from);
+    if (KEEP.indexOf(from) < 0) return v;
+    return Math.max(0, v - floorOf(state, k));
   }
   function doMove(state, k, from, to, cents, now) {
     tick(state, k, now);
@@ -200,11 +205,11 @@
   }
 
   // --- Demandes « Je veux dépenser / donner » ---
-  function request(state, k, pot, cents, reason, now) {
+  function request(state, k, pot, cents, reason, forWho, now) {
     if (cents <= 0 || cents > potValue(k, pot)) return 'amount';
-    var r = { id: uid(), t: now, pot: pot, amount: cents, reason: reason, status: 'pending' };
+    var r = { id: uid(), t: now, pot: pot, amount: cents, reason: reason, forWho: forWho || '', status: 'pending' };
     k.requests.push(r);
-    log(k, { t: now, who: 'kid', type: 'request', amount: cents, pot: pot, note: reason });
+    log(k, { t: now, who: 'kid', type: 'request', amount: cents, pot: pot, note: reason, forWho: r.forWho });
     return null;
   }
   function decideRequest(state, k, rid, ok, now) {
@@ -216,10 +221,10 @@
       takeFrom(k, r.pot, r.amount, now);
       r.status = 'ok';
       if (r.pot === 'give') k.stats.gives++; else k.stats.buys++;
-      log(k, { t: now, who: 'parent', type: r.pot === 'give' ? 'gave' : 'bought', amount: r.amount, pot: r.pot, note: r.reason });
+      log(k, { t: now, who: 'parent', type: r.pot === 'give' ? 'gave' : 'bought', amount: r.amount, pot: r.pot, note: r.reason, forWho: r.forWho });
     } else {
       r.status = 'no';
-      log(k, { t: now, who: 'parent', type: 'refused', amount: r.amount, pot: r.pot, note: r.reason });
+      log(k, { t: now, who: 'parent', type: 'refused', amount: r.amount, pot: r.pot, note: r.reason, forWho: r.forWho });
     }
     checkBadges(k, now);
     return null;
